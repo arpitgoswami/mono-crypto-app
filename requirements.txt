@@ -1,7 +1,5 @@
-rsa
-pyaes
-requests
-asyncio
-async_generator
-colorama
-bs4
+# The miner itself only needs the Python standard library (tkinter, urllib, hashlib).
+# PyInstaller is only needed to build the Windows .exe:
+#   pip install -r requirements.txt
+#   pyinstaller --noconfirm --onefile --windowed --name CryptoMiner app.py
+pyinstaller>=6.0

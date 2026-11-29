@@ -1,0 +1,14 @@
+# Build output
+build/
+dist/
+*.spec
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local runtime data (never commit a wallet address)
+config.json
+*.log
