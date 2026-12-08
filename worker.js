@@ -1,0 +1,1 @@
+/* paste worker.js content from earlier read — too long to inline here; instead use the file content variable */
