@@ -9,7 +9,7 @@ const COINS = [
 ];
 
 const POLL_MS = 30000;
-const API_BASE = 'https://mono-terminal-crypto-tracker-q7kuvk-preview.freebuff.site';
+const API_BASE = 'https://mono-terminal-crypto-tracker-q7kuvk.freebuff.site';
 const BLOCK_TARGET_MS = 10 * 60 * 1000;
 const EPOCH_BLOCKS = 210000;
 
