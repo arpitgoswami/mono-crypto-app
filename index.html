@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MONO TERMINAL — crypto dashboard · BTC, ETH, USDT, BNB, BUSD</title>
+  <meta name="description" content="A black and white live dashboard for Bitcoin, Ethereum, Tether, BNB and Binance USD, with 7-day charts and a live Bitcoin block clock." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='6.5' y='6.5' width='19' height='19' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/" aria-label="Mono Terminal home">
+      <canvas class="btc8" id="btc8" width="32" height="32" aria-hidden="true"></canvas>
+      <span class="brand-name">MONO<span class="brand-slash">/</span>TERMINAL</span>
+    </a>
+    <div class="top-right">
+      <a class="ai-btn ai-btn-link" href="/ai">AI Trading</a>
+      <span class="ist-clock" id="ist-clock">--:--:-- IST</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="page-head">
+      <div>
+        <h1>Market dashboard</h1>
+        <p class="page-sub">Spot prices in USD · charts over 7 days · refresh every 30s</p>
+      </div>
+      <div class="page-meta">
+        <div class="meta-item"><span class="label">Feed</span><span class="status" id="status"><span class="dot"></span><span id="status-text">CONNECTING</span></span></div>
+        <div class="meta-item"><span class="label">Prices</span><span id="markets-updated">fetching prices…</span></div>
+        <div class="meta-item"><span class="label">Chain</span><span id="btc-updated">fetching block data…</span></div>
+      </div>
+    </div>
+
+    <section class="quotes" id="cards" aria-label="Market quotes" aria-live="polite">
+      <div class="quote is-loading"></div>
+      <div class="quote is-loading"></div>
+      <div class="quote is-loading"></div>
+      <div class="quote is-loading"></div>
+      <div class="quote is-loading"></div>
+    </section>
+
+    <section class="metrics" id="metrics" aria-label="Market indicators" aria-live="polite"></section>
+
+    <section class="promo" aria-label="Bitcoin offer">
+      <p class="promo-line">₹10L worth of BTC rewards up for grabs 🚀</p>
+      <a class="promo-btn" href="https://invite.coindcx.com/66000097" target="_blank" rel="noopener noreferrer">
+        Get your Bitcoin account <span aria-hidden="true">↗</span>
+      </a>
+    </section>
+
+    <div class="grid">
+      <section class="panel chart-panel" aria-labelledby="chart-heading">
+        <div class="panel-head">
+          <h2 id="chart-heading">Price chart</h2>
+          <div class="tabs" id="tabs" role="tablist" aria-label="Select coin"></div>
+        </div>
+        <div class="chart-top">
+          <div class="chart-id">
+            <div class="chart-symbol" id="chart-name">Bitcoin / USD</div>
+            <div class="chart-price" id="chart-price">—</div>
+            <div class="chart-delta"><span id="chart-change">—</span><span class="unit">7d</span></div>
+          </div>
+          <div class="chart-meta">
+            <div class="meta-cell"><span class="label">24h high</span><span id="chart-high">—</span></div>
+            <div class="meta-cell"><span class="label">24h low</span><span id="chart-low">—</span></div>
+            <div class="meta-cell"><span class="label">Source</span><span id="chart-source">—</span></div>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart" role="img" aria-label="7 day price chart"></canvas>
+          <div class="chart-tip" id="chart-tip" hidden></div>
+        </div>
+        <div class="chart-axis-note" id="chart-note">hourly closes in USD · BUSD daily</div>
+      </section>
+
+      <aside class="panel chain-panel" aria-labelledby="clock-heading">
+        <div class="panel-head">
+          <h2 id="clock-heading">Bitcoin clock</h2>
+          <span class="pill" id="chain-pill">chain</span>
+        </div>
+
+        <div class="chain-hero">
+          <span class="label">Block height</span>
+          <div class="chain-height" id="block-height">—</div>
+          <div class="chain-sub" id="block-ago">—</div>
+        </div>
+
+        <div class="chain-next">
+          <div class="row-between">
+            <span class="label">Next block</span>
+            <span class="chain-next-val" id="next-block">—</span>
+          </div>
+          <div class="progress" aria-hidden="true"><span id="block-progress"></span></div>
+          <div class="chain-sub" id="block-progress-label">average 10 minutes</div>
+        </div>
+
+        <div class="stat-grid" id="clock-grid"></div>
+
+        <div class="chain-halving">
+          <div class="row-between">
+            <span class="label">Halving epoch</span>
+            <span class="chain-sub" id="halving-label">—</span>
+          </div>
+          <div class="progress thin" aria-hidden="true"><span id="halving-progress"></span></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <span>Prices: DefiLlama / Coinbase &middot; blocks: Blockstream, mempool.space</span>
+    <span>auto-refresh 30s &middot; all values USD</span>
+  </footer>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

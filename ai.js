@@ -1,0 +1,202 @@
+/* Xepton — paper trading page client */
+
+const POLL_MS = 15000;
+
+const el = {
+  status: document.getElementById('status'),
+  statusText: document.getElementById('status-text'),
+  started: document.getElementById('started'),
+  nextCheck: document.getElementById('next-check'),
+  equity: document.getElementById('equity'),
+  pnl: document.getElementById('pnl'),
+  goalPct: document.getElementById('goal-pct'),
+  goalBar: document.getElementById('goal-bar'),
+  goalLeft: document.getElementById('goal-left'),
+  stats: document.getElementById('ai-stats'),
+  positionsTable: document.getElementById('positions-table'),
+  positionsNote: document.getElementById('positions-note'),
+  tradesTable: document.getElementById('trades-table'),
+  tradesNote: document.getElementById('trades-note'),
+};
+
+/* ---------- formatting ---------- */
+
+function inr(value, digits = 2) {
+  if (!Number.isFinite(value)) return '—';
+  return (
+    '₹' +
+    value.toLocaleString('en-IN', {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+    })
+  );
+}
+
+function inrCompact(value) {
+  if (!Number.isFinite(value)) return '—';
+  return inr(value, Math.abs(value) >= 1000 ? 0 : 2);
+}
+
+function pct(value) {
+  if (!Number.isFinite(value)) return '—';
+  return `${value >= 0 ? '+' : '−'}${Math.abs(value).toFixed(2)}%`;
+}
+
+function tone(value) {
+  if (!Number.isFinite(value) || value === 0) return '';
+  return value > 0 ? 'up' : 'down';
+}
+
+function fmtTime(ts) {
+  if (!Number.isFinite(ts)) return '—';
+  return new Date(ts).toLocaleString('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    day: '2-digit',
+    month: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
+}
+
+function fmtDate(ts) {
+  if (!Number.isFinite(ts)) return '—';
+  return new Date(ts).toLocaleDateString('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  });
+}
+
+function qty(value) {
+  if (!Number.isFinite(value)) return '—';
+  return value.toLocaleString('en-IN', { maximumFractionDigits: 6 });
+}
+
+/* ---------- render ---------- */
+
+function renderStats(data) {
+  const cells = [
+    ['Cash', inrCompact(data.cash), 'available'],
+    ['Margin', inrCompact(data.invested), `${data.positions.length} open`],
+    ['Exposure', inrCompact(data.exposure), `${data.usdInr.toFixed(0)} USD/INR`],
+    ['Trades', String(data.totalTrades), 'filled'],
+  ];
+  el.stats.innerHTML = cells
+    .map(
+      ([label, value, sub]) =>
+        `<div class="ai-stat"><span class="label">${label}</span>
+         <span class="ai-stat-value">${value}</span>
+         <span class="ai-stat-sub">${sub}</span></div>`
+    )
+    .join('');
+}
+
+function renderPositions(data) {
+  const rows = data.positions || [];
+  el.positionsNote.textContent = rows.length
+    ? `${rows.length} position${rows.length > 1 ? 's' : ''} · USD/INR ${data.usdInr.toFixed(2)}`
+    : `USD/INR ${data.usdInr.toFixed(2)}`;
+
+  const head = `<thead><tr>
+      <th>Asset</th><th>Side</th><th>Qty</th><th class="hide-sm">Entry</th><th>Price</th><th>Value</th><th>P&amp;L</th>
+    </tr></thead>`;
+
+  const body = rows.length
+    ? rows
+        .map(
+          (p) => {
+            const side = (p.side || 'long').toUpperCase();
+            const badge =
+              p.side === 'long'
+                ? 'buy'
+                : p.side === 'short'
+                  ? 'short'
+                  : 'sell';
+            return `<tr>
+          <td><span class="asset-cell"><span class="asset-sym">${p.symbol}</span><span class="asset-name">${p.name}</span></span></td>
+          <td><span class="side-badge ${badge}">${side} ${p.leverage || 1}x</span></td>
+          <td>${qty(Math.abs(p.qty))}</td>
+          <td class="hide-sm">${inr(p.entryPriceInr)}</td>
+          <td>${inr(p.priceInr)}</td>
+          <td>${inr(p.valueInr)}</td>
+          <td class="${tone(p.pnlInr)}">${inr(p.pnlInr)}<br><span class="asset-name">${pct(p.pnlPct)}</span></td>
+        </tr>`;
+          }
+        )
+        .join('')
+    : `<tr class="empty-row"><td colspan="7">All in cash — Xepton is holding, waiting for a signal.</td></tr>`;
+
+  el.positionsTable.innerHTML = head + `<tbody>${body}</tbody>`;
+}
+
+function renderTrades(data) {
+  const rows = data.trades || [];
+  el.tradesNote.textContent = rows.length ? `latest ${rows.length}` : 'none yet';
+
+  const head = `<thead><tr>
+      <th>Time (IST)</th><th>Side</th><th>Asset</th><th class="hide-sm">Qty</th><th>Price</th><th>Value</th><th class="hide-sm">Why</th>
+    </tr></thead>`;
+
+  const body = rows.length
+    ? rows
+        .map(
+          (t) => `<tr>
+          <td>${fmtTime(t.ts)}</td>
+          <td><span class="side-badge ${
+            t.side === 'BUY' || t.side === 'COVER' ? 'buy' : 'short'
+          }">${t.side}</span></td>
+          <td>${t.symbol}</td>
+          <td class="hide-sm">${qty(t.qty)}</td>
+          <td>${inr(t.priceInr)}</td>
+          <td>${inr(t.valueInr)}</td>
+          <td class="reason-cell hide-sm">${t.reason || '—'}</td>
+        </tr>`
+        )
+        .join('')
+    : `<tr class="empty-row"><td colspan="7">No trades yet — Xepton is waiting for a trend signal, so it sits in cash.</td></tr>`;
+
+  el.tradesTable.innerHTML = head + `<tbody>${body}</tbody>`;
+}
+
+function render(data) {
+  el.equity.textContent = inr(data.equity);
+  el.pnl.className = `ai-pnl ${tone(data.pnl)}`;
+  el.pnl.innerHTML = `${inr(data.pnl)} (${pct(data.pnlPct)}) <span class="unit">since start</span>`;
+
+  const progress = Number.isFinite(data.progressPct) ? data.progressPct : 0;
+  el.goalBar.style.width = `${Math.max(0, Math.min(100, progress)).toFixed(2)}%`;
+  el.goalPct.textContent = `${progress.toFixed(2)}% of goal`;
+  el.goalLeft.textContent = `${inrCompact(Math.max(0, data.goal - data.equity))} to go`;
+
+  el.started.textContent = fmtDate(data.startedAt);
+  el.nextCheck.textContent = `in ${Math.round((data.nextTickInMs || 0) / 1000)}s`;
+
+  renderStats(data);
+  renderPositions(data);
+  renderTrades(data);
+}
+
+/* ---------- data ---------- */
+
+async function poll() {
+  try {
+    const res = await fetch('/api/xepton', { cache: 'no-store', headers: { accept: 'application/json' } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    render(data);
+    el.status.className = 'status';
+    el.statusText.textContent = 'LIVE';
+  } catch (_) {
+    el.status.className = 'status is-offline';
+    el.statusText.textContent = 'OFFLINE';
+  }
+}
+
+poll();
+setInterval(poll, POLL_MS);
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) poll();
+});
