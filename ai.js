@@ -1,7 +1,7 @@
 /* Xepton — paper trading page client */
 
 const POLL_MS = 15000;
-const API_BASE = 'https://mono-terminal-crypto-tracker-q7kuvk-preview.freebuff.site';
+const API_BASE = 'https://mono-terminal-crypto-tracker-q7kuvk.freebuff.site';
 
 const el = {
   status: document.getElementById('status'),
