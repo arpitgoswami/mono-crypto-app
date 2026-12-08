@@ -5,6 +5,7 @@ const POLL_MS = 15000;
 const el = {
   status: document.getElementById('status'),
   statusText: document.getElementById('status-text'),
+  ist: document.getElementById('ist-clock'),
   started: document.getElementById('started'),
   nextCheck: document.getElementById('next-check'),
   equity: document.getElementById('equity'),
@@ -186,16 +187,68 @@ async function poll() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     render(data);
-    el.status.className = 'status';
-    el.statusText.textContent = 'LIVE';
+    if (el.status) el.status.className = 'status';
+    if (el.statusText) el.statusText.textContent = 'LIVE';
   } catch (_) {
-    el.status.className = 'status is-offline';
-    el.statusText.textContent = 'OFFLINE';
+    if (el.status) el.status.className = 'status is-offline';
+    if (el.statusText) el.statusText.textContent = 'OFFLINE';
   }
 }
 
+function drawBtc8() {
+  const canvas = document.getElementById('btc8');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const grid = [
+    [0, 0, 1, 1, 1, 0, 0, 0],
+    [0, 1, 0, 0, 0, 1, 0, 0],
+    [1, 0, 0, 0, 0, 0, 1, 0],
+    [1, 0, 0, 1, 0, 0, 1, 0],
+    [1, 0, 0, 1, 0, 0, 1, 0],
+    [0, 1, 0, 0, 0, 1, 0, 0],
+    [0, 0, 1, 1, 1, 0, 0, 0],
+    [0, 0, 0, 1, 0, 0, 0, 0],
+  ];
+  const scale = 4;
+  ctx.clearRect(0, 0, 32, 32);
+  ctx.fillStyle = '#f5f5f5';
+  for (let y = 0; y < 8; y += 1) {
+    for (let x = 0; x < 8; x += 1) {
+      if (grid[y][x]) ctx.fillRect(x * scale, y * scale, scale, scale);
+    }
+  }
+}
+
+function tickClock() {
+  if (!el.ist) return;
+  el.ist.textContent = `${new Date().toLocaleTimeString('en-GB', {
+    timeZone: 'Asia/Kolkata',
+    hour12: false,
+  })} IST`;
+}
+
+drawBtc8();
+tickClock();
 poll();
+setInterval(tickClock, 1000);
 setInterval(poll, POLL_MS);
+
+/* ---------- visitor counter ---------- */
+(function recordVisit() {
+  const key = 'mono-visitor-id';
+  let id = null;
+  try { id = localStorage.getItem(key); } catch (_) { id = null; }
+  if (!id) {
+    id = (crypto && crypto.randomUUID) ? crypto.randomUUID() : `v-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    try { localStorage.setItem(key, id); } catch (_) { /* ignore */ }
+  }
+  fetch('/api/visit', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ id }),
+  }).catch(() => { /* offline: ignore */ });
+})();
 
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) poll();
