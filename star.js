@@ -1,3 +1,5 @@
+const API_BASE = 'https://mono-terminal-crypto-tracker-q7kuvk-preview.freebuff.site';
+
 const el = {
   ist: document.getElementById('ist-clock'),
   count: document.getElementById('visit-count'),
@@ -52,7 +54,7 @@ function visitorId() {
 async function recordVisit() {
   const id = visitorId();
   try {
-    const res = await fetch('/api/visit', {
+    const res = await fetch(`${API_BASE}/api/visit`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ id }),
@@ -61,6 +63,7 @@ async function recordVisit() {
     const data = await res.json();
     return data && Number.isFinite(data.count) ? data.count : null;
   } catch (_) {
+    // static hosting fallback: local counter only
     const k = 'mono-visit-count';
     let n = 0;
     try { n = Number(localStorage.getItem(k)) || 0; } catch (_) { n = 0; }

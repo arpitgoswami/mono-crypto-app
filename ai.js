@@ -1,6 +1,7 @@
 /* Xepton — paper trading page client */
 
 const POLL_MS = 15000;
+const API_BASE = 'https://mono-terminal-crypto-tracker-q7kuvk-preview.freebuff.site';
 
 const el = {
   status: document.getElementById('status'),
@@ -183,7 +184,7 @@ function render(data) {
 
 async function poll() {
   try {
-    const res = await fetch('/api/xepton', { cache: 'no-store', headers: { accept: 'application/json' } });
+    const res = await fetch(`${API_BASE}/api/xepton`, { cache: 'no-store', headers: { accept: 'application/json' } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     render(data);
@@ -243,7 +244,7 @@ setInterval(poll, POLL_MS);
     id = (crypto && crypto.randomUUID) ? crypto.randomUUID() : `v-${Date.now()}-${Math.random().toString(36).slice(2)}`;
     try { localStorage.setItem(key, id); } catch (_) { /* ignore */ }
   }
-  fetch('/api/visit', {
+  fetch(`${API_BASE}/api/visit`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ id }),
