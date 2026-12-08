@@ -653,6 +653,8 @@ function tickClock() {
   el.ist.textContent = `${new Date(now).toLocaleTimeString('en-GB', {
     timeZone: 'Asia/Kolkata',
     hour12: false,
+    hour: '2-digit',
+    minute: '2-digit',
   })} IST`;
 
   if (!b) return;

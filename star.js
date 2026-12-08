@@ -27,7 +27,7 @@ function drawBtc8() {
   ctx.fillStyle = '#f5f5f5';
   for (let y = 0; y < 8; y += 1) {
     for (let x = 0; x < 8; x += 1) {
-      if (grid[y][x]) ctx.fillRect(x * scale, y * scale, scale, scale);
+      if (grid[y][x]) ctx.fillRect(x * scale, y * scale, scale);
     }
   }
 }
@@ -37,6 +37,8 @@ function tickClock() {
   el.ist.textContent = `${new Date().toLocaleTimeString('en-GB', {
     timeZone: 'Asia/Kolkata',
     hour12: false,
+    hour: '2-digit',
+    minute: '2-digit',
   })} IST`;
 }
 
@@ -85,5 +87,5 @@ recordVisit().then((count) => {
   }
   if (el.count) el.count.textContent = count.toLocaleString('en-IN');
   if (el.note) el.note.textContent = 'unique visitors (this device counts once)';
-  if (el.foot) el.foot.textContent = `updated ${new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12: false })} IST`;
+  if (el.foot) el.foot.textContent = `updated ${new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12: false, hour: '2-digit', minute: '2-digit' })} IST`;
 });
