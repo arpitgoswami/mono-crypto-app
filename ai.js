@@ -133,6 +133,14 @@ function renderPositions(data) {
   el.positionsTable.innerHTML = head + `<tbody>${body}</tbody>`;
 }
 
+function shortReason(reason) {
+  if (!reason) return '—';
+  if (/opened long/i.test(reason)) return 'long · 2h > 8h';
+  if (/opened short/i.test(reason)) return 'short · 2h < 8h';
+  if (/trend turned/i.test(reason)) return 'trend flip';
+  return reason;
+}
+
 function renderTrades(data) {
   const rows = data.trades || [];
   el.tradesNote.textContent = rows.length ? `latest ${rows.length}` : 'none yet';
@@ -153,7 +161,7 @@ function renderTrades(data) {
           <td class="hide-sm">${qty(t.qty)}</td>
           <td>${inr(t.priceInr)}</td>
           <td>${inr(t.valueInr)}</td>
-          <td class="reason-cell hide-sm">${t.reason || '—'}</td>
+          <td class="reason-cell hide-sm">${shortReason(t.reason)}</td>
         </tr>`
         )
         .join('')
@@ -216,7 +224,7 @@ function drawBtc8() {
   ctx.fillStyle = '#f5f5f5';
   for (let y = 0; y < 8; y += 1) {
     for (let x = 0; x < 8; x += 1) {
-      if (grid[y][x]) ctx.fillRect(x * scale, y * scale, scale);
+      if (grid[y][x]) ctx.fillRect(x * scale, y * scale, scale, scale);
     }
   }
 }
