@@ -424,7 +424,6 @@ function drawChart() {
   const xAt = (i) => pad.left + (i / (values.length - 1)) * plotW;
   const yAt = (v) => pad.top + plotH - ((v - min) / (max - min)) * plotH;
 
-  // horizontal grid + price labels
   const lines = 4;
   ctx.font = '10px "JetBrains Mono", monospace';
   ctx.textBaseline = 'middle';
@@ -443,7 +442,6 @@ function drawChart() {
     ctx.fillText(fmtUsdAxis(value), pad.left - 10, y);
   }
 
-  // x labels, derived from the real span of the series
   const now = (state.markets && state.markets.pricesUpdatedAt) || state.marketsAt || Date.now();
   const spanMs = coin && coin.spanMs > 0 ? coin.spanMs : 7 * 24 * 3600 * 1000;
   const stepMs = spanMs / (values.length - 1);
@@ -458,7 +456,6 @@ function drawChart() {
     ctx.fillText(fmtDate(stamp), x, height - pad.bottom + 14);
   }
 
-  // green when the asset is up over the window, red when down
   const trend = seriesChange(values);
   const accent = trend == null ? '#f5f5f5' : trend >= 0 ? '#3ddc84' : '#ff5c5c';
   const areaTop = trend == null
@@ -467,7 +464,6 @@ function drawChart() {
       ? 'rgba(61,220,132,0.20)'
       : 'rgba(255,92,92,0.20)';
 
-  // area fill
   const gradient = ctx.createLinearGradient(0, pad.top, 0, pad.top + plotH);
   gradient.addColorStop(0, areaTop);
   gradient.addColorStop(1, 'rgba(255,255,255,0)');
@@ -480,7 +476,6 @@ function drawChart() {
   ctx.fillStyle = gradient;
   ctx.fill();
 
-  // line
   ctx.beginPath();
   ctx.moveTo(xAt(0), yAt(values[0]));
   for (let i = 1; i < values.length; i += 1) ctx.lineTo(xAt(i), yAt(values[i]));
@@ -489,7 +484,6 @@ function drawChart() {
   ctx.lineJoin = 'round';
   ctx.stroke();
 
-  // last point marker
   const lastX = xAt(values.length - 1);
   const lastY = yAt(values[values.length - 1]);
   ctx.beginPath();
@@ -633,7 +627,6 @@ function renderChain() {
     ),
   ].join('');
 
-  // halving progress within the current epoch
   const intoEpoch = Number.isFinite(b.height) ? b.height % EPOCH_BLOCKS : null;
   if (intoEpoch != null) {
     const pct = Math.min(1, Math.max(0, intoEpoch / EPOCH_BLOCKS));
@@ -749,3 +742,19 @@ drawBtc8();
 poll();
 setInterval(tickClock, 1000);
 setInterval(poll, POLL_MS);
+
+/* ---------- visitor counter ---------- */
+(function recordVisit() {
+  const key = 'mono-visitor-id';
+  let id = null;
+  try { id = localStorage.getItem(key); } catch (_) { id = null; }
+  if (!id) {
+    id = (crypto && crypto.randomUUID) ? crypto.randomUUID() : `v-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    try { localStorage.setItem(key, id); } catch (_) { /* ignore */ }
+  }
+  fetch('/api/visit', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ id }),
+  }).catch(() => { /* offline: ignore */ });
+})();
