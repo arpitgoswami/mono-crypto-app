@@ -1,4 +1,4 @@
-const API_BASE = 'https://mono-terminal-crypto-tracker-q7kuvk-preview.freebuff.site';
+const API_BASE = 'https://mono-terminal-crypto-tracker-q7kuvk.freebuff.site';
 
 const el = {
   ist: document.getElementById('ist-clock'),
