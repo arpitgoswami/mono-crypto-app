@@ -1,117 +1,3 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Xepton — automated trading · MONO/TERMINAL</title>
-  <meta name="description" content="Xepton is an automated trading bot: long and short crypto with leverage on live market prices. Portfolio and latest trades." />
-  <meta name="theme-color" content="#000000" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='6.5' y='6.5' width='19' height='19' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="ai.css" />
-</head>
-<body>
-  <header class="top">
-    <a class="brand" href="index.html" aria-label="Mono Terminal home">
-      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="6" y="6" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" /></svg>
-      <span class="brand-name">MONO<span class="brand-slash">/</span>TERMINAL</span>
-    </a>
-    <div class="top-right">
-      <a class="ai-btn ai-btn-link" href="index.html">Dashboard</a>
-      <span class="ist-clock" id="ist-clock">--:-- IST</span>
-    </div>
-  </header>
-
-  <main class="shell ai-shell">
-    <div class="cta-row">
-      <section class="promo" aria-label="Bitcoin offer">
-        <p class="promo-line">₹10L in BTC rewards up for grabs</p>
-        <a class="promo-btn" href="https://invite.coindcx.com/66000097" target="_blank" rel="noopener noreferrer">
-          Open account <span aria-hidden="true">↗</span>
-        </a>
-      </section>
-
-      <section class="coffee" aria-label="Support the builder">
-        <p class="coffee-line">Enjoying Xepton?</p>
-        <a class="coffee-btn" href="https://www.buymeacoffee.com/arpitgoswami" target="_blank" rel="noopener noreferrer">
-          <span aria-hidden="true">☕</span> Buy me a coffee
-        </a>
-      </section>
-    </div>
-
-    <div class="page-head">
-      <div>
-        <h1>Xepton</h1>
-        <p class="page-sub">Automated trading · 2x leverage</p>
-      </div>
-      <div class="page-meta">
-        <div class="meta-item"><span class="label">Started</span><span id="started">—</span></div>
-        <div class="meta-item"><span class="label">Next check</span><span id="next-check">—</span></div>
-      </div>
-    </div>
-
-    <section class="ai-hero" aria-label="Portfolio summary">
-      <div class="ai-equity">
-        <span class="label">Portfolio value</span>
-        <div class="ai-value" id="equity">₹10,000.00</div>
-        <div class="ai-pnl" id="pnl">₹0.00 <span class="unit">since start</span></div>
-      </div>
-      <div class="ai-goal">
-        <div class="row-between">
-          <span class="label">Goal ₹1,00,000</span>
-          <span class="ai-goal-pct" id="goal-pct">0.0%</span>
-        </div>
-        <div class="progress" aria-hidden="true"><span id="goal-bar"></span></div>
-        <div class="row-between ai-goal-foot">
-          <span class="chain-sub">₹10,000 start</span>
-          <span class="chain-sub" id="goal-left">₹90,000 to go</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="ai-stats" id="ai-stats" aria-label="Account details"></section>
-
-    <section class="panel ai-panel" aria-labelledby="positions-heading">
-      <div class="panel-head">
-        <h2 id="positions-heading">Portfolio</h2>
-        <span class="meta-inline" id="positions-note">—</span>
-      </div>
-
-      <div class="pf-chart">
-        <div class="pf-chart-head">
-          <span class="label">Value over time</span>
-          <span class="pf-chart-pnl" id="pf-pnl">—</span>
-        </div>
-        <div class="pf-plot">
-          <svg id="pf-svg" viewBox="0 0 1000 240" preserveAspectRatio="none" role="img" aria-label="Portfolio value over time"></svg>
-        </div>
-        <div class="pf-axis">
-          <span id="pf-from">—</span>
-          <span id="pf-to">now</span>
-        </div>
-      </div>
-
-      <div class="table-wrap">
-        <table class="ai-table" id="positions-table"></table>
-      </div>
-    </section>
-
-    <section class="panel ai-panel" aria-labelledby="trades-heading">
-      <div class="panel-head">
-        <h2 id="trades-heading">Latest trades</h2>
-        <span class="meta-inline" id="trades-note">last 10</span>
-      </div>
-      <div class="table-wrap">
-        <table class="ai-table" id="trades-table"></table>
-      </div>
-    </section>
-
-    <p class="ai-disclaimer">Model account. No real orders.</p>
-  </main>
-
   <footer>
     <div class="foot-top">
       <div class="foot-brand">
@@ -137,12 +23,9 @@
         </div>
       </nav>
     </div>
+    <p class="foot-legal">This site is for analysis and research only. It is not financial advice, and nothing here is a request or a push to buy, sell or hold any coin. Always do your own research.</p>
     <div class="foot-base">
       <span>© 2026 MONO/TERMINAL · Built by Arpit Goswami</span>
       <span>Data: DefiLlama · Coinbase · mempool.space</span>
     </div>
   </footer>
-
-  <script src="ai.js" type="module"></script>
-</body>
-</html>
