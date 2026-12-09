@@ -79,20 +79,11 @@ a {
   text-transform: uppercase;
 }
 
-.btc8 {
-  width: 26px;
-  height: 26px;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-  display: inline-block;
-  animation: btc-bob 0.9s steps(3) infinite;
-}
-
-@keyframes btc-bob {
-  0% { transform: translateY(0); }
-  33% { transform: translateY(-3px); }
-  66% { transform: translateY(1px); }
-  100% { transform: translateY(0); }
+.logo-mark {
+  width: 20px;
+  height: 20px;
+  display: block;
+  color: var(--fg);
 }
 
 .brand-slash {
