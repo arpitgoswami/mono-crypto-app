@@ -19,6 +19,10 @@ const el = {
   positionsNote: document.getElementById('positions-note'),
   tradesTable: document.getElementById('trades-table'),
   tradesNote: document.getElementById('trades-note'),
+  pfSvg: document.getElementById('pf-svg'),
+  pfPnl: document.getElementById('pf-pnl'),
+  pfFrom: document.getElementById('pf-from'),
+  pfTo: document.getElementById('pf-to'),
 };
 
 /* ---------- formatting ---------- */
@@ -170,6 +174,61 @@ function renderTrades(data) {
   el.tradesTable.innerHTML = head + `<tbody>${body}</tbody>`;
 }
 
+function renderPortfolioChart(data) {
+  const svg = el.pfSvg;
+  if (!svg) return;
+
+  const series = (Array.isArray(data.history) ? data.history : [])
+    .map((p) => [Number(p[0]), Number(p[1])])
+    .filter(([t, v]) => Number.isFinite(t) && Number.isFinite(v));
+
+  if (series.length < 2) {
+    svg.innerHTML = '';
+    if (el.pfPnl) el.pfPnl.textContent = 'collecting…';
+    return;
+  }
+
+  const start = Number.isFinite(data.startValue) ? data.startValue : series[0][1];
+  const values = series.map((p) => p[1]).concat(start);
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const pad = Math.max((max - min) * 0.18, Math.abs(max) * 0.0015, 1);
+  const lo = min - pad;
+  const hi = max + pad;
+  const W = 1000;
+  const H = 240;
+  const t0 = series[0][0];
+  const span = Math.max(1, series[series.length - 1][0] - t0);
+  const x = (t) => ((t - t0) / span) * W;
+  const y = (v) => H - ((v - lo) / Math.max(1e-9, hi - lo)) * H;
+
+  let line = '';
+  series.forEach(([t, v], i) => {
+    line += `${i ? 'L' : 'M'}${x(t).toFixed(1)} ${y(v).toFixed(1)}`;
+  });
+
+  const zero = y(start).toFixed(1);
+  const area = `${line} L${W} ${H} L0 ${H} Z`;
+
+  svg.innerHTML = `
+    <defs>
+      <clipPath id="pf-above"><rect x="0" y="0" width="${W}" height="${zero}" /></clipPath>
+      <clipPath id="pf-below"><rect x="0" y="${zero}" width="${W}" height="${H}" /></clipPath>
+    </defs>
+    <path class="pf-wash up" d="${area}" clip-path="url(#pf-above)" />
+    <path class="pf-wash down" d="${area}" clip-path="url(#pf-below)" />
+    <line class="pf-start-line" x1="0" y1="${zero}" x2="${W}" y2="${zero}" />
+    <path class="pf-line" d="${line}" />
+  `;
+
+  if (el.pfPnl) {
+    el.pfPnl.className = `pf-chart-pnl ${tone(data.pnl)}`;
+    el.pfPnl.textContent = `${inr(data.pnl)} (${pct(data.pnlPct)})`;
+  }
+  if (el.pfFrom) el.pfFrom.textContent = fmtDate(series[0][0]);
+  if (el.pfTo) el.pfTo.textContent = 'now';
+}
+
 function render(data) {
   el.equity.textContent = inr(data.equity);
   el.pnl.className = `ai-pnl ${tone(data.pnl)}`;
@@ -184,6 +243,7 @@ function render(data) {
   el.nextCheck.textContent = `in ${Math.round((data.nextTickInMs || 0) / 1000)}s`;
 
   renderStats(data);
+  renderPortfolioChart(data);
   renderPositions(data);
   renderTrades(data);
 }
