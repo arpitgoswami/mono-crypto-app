@@ -844,14 +844,69 @@ a {
 footer {
   max-width: var(--max);
   margin: 0 auto;
-  padding: clamp(20px, 2.4vw, 26px) max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))) clamp(32px, 4vw, 52px);
+  padding: clamp(28px, 3.4vw, 44px) max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))) clamp(32px, 4vw, 52px);
   border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--dim);
+}
+
+.foot-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(26px, 4vw, 64px);
+  padding-bottom: clamp(26px, 3vw, 38px);
+}
+
+.foot-note {
+  margin: 14px 0 0;
+  max-width: 38ch;
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--dim);
+}
+
+.foot-note strong {
+  font-weight: 400;
+  color: var(--fg);
+}
+
+.foot-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 36px);
+}
+
+.foot-col h2 {
+  margin: 0 0 12px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dimmer);
+}
+
+.foot-col a {
+  display: block;
+  width: fit-content;
+  padding: 5px 0;
+  color: var(--dim);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.foot-col a:hover {
+  color: var(--fg);
+}
+
+.foot-base {
   display: flex;
   justify-content: space-between;
   gap: 10px 24px;
   flex-wrap: wrap;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
   font-size: 10.5px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   color: var(--dimmer);
 }
 
@@ -907,10 +962,6 @@ footer {
   .stat-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .promo-btn,
-  .coffee-btn {
-    width: 100%;
-  }
   .cta-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
@@ -931,6 +982,9 @@ footer {
     width: 100%;
     min-height: 54px;
     font-size: 12px;
+  }
+  .foot-top {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
