@@ -197,7 +197,7 @@
 .reason-cell {
   color: var(--dim);
   font-size: 11px;
-  text-align: left !important;
+  text-align: right !important;
   white-space: normal;
   min-width: 180px;
 }
