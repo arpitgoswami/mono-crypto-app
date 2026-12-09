@@ -10,9 +10,9 @@
   --up: #3ddc84;
   --down: #ff5c5c;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --max: 1320px;
-  --pad: clamp(20px, 4vw, 44px);
-  --gap: clamp(14px, 1.8vw, 20px);
+  --max: 1240px;
+  --pad: clamp(20px, 4.4vw, 48px);
+  --gap: clamp(18px, 2.2vw, 26px);
   --radius: 2px;
 }
 
@@ -29,14 +29,12 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background:
-    radial-gradient(900px 400px at 50% -220px, rgba(255, 255, 255, 0.05), transparent 70%),
-    var(--bg);
+  background: var(--bg);
   color: var(--fg);
   font-family: var(--mono);
   font-size: 14px;
   font-weight: 400;
-  line-height: 1.6;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -179,23 +177,26 @@ a {
 .shell {
   max-width: var(--max);
   margin: 0 auto;
-  padding: clamp(16px, 2.4vw, 26px) var(--pad) clamp(40px, 6vw, 72px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding: clamp(28px, 3.4vw, 46px) var(--pad) clamp(56px, 7vw, 92px);
 }
 
 .page-head {
   display: flex;
-  align-items: flex-end;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 18px 28px;
+  gap: 14px 28px;
   flex-wrap: wrap;
-  padding-bottom: clamp(18px, 2.4vw, 26px);
+  padding-bottom: 2px;
 }
 
 .page-head h1 {
   margin: 0;
-  font-size: clamp(22px, 3vw, 30px);
+  font-size: clamp(20px, 2.4vw, 24px);
   font-weight: 400;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   line-height: 1.2;
 }
 
@@ -207,7 +208,8 @@ a {
 
 .page-meta {
   display: flex;
-  gap: clamp(20px, 3vw, 36px);
+  align-items: baseline;
+  gap: clamp(16px, 2.4vw, 30px);
   font-size: 11px;
   color: var(--dim);
   font-variant-numeric: tabular-nums;
@@ -217,9 +219,8 @@ a {
 
 .meta-item {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  align-items: flex-end;
+  align-items: baseline;
+  gap: 8px;
   text-align: right;
 }
 
@@ -241,7 +242,7 @@ a {
 .panel {
   background: var(--panel);
   border: 1px solid var(--line);
-  padding: clamp(18px, 2.2vw, 28px);
+  padding: clamp(20px, 2.4vw, 30px);
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -253,8 +254,8 @@ a {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  padding-bottom: 16px;
-  margin-bottom: 20px;
+  padding-bottom: 14px;
+  margin-bottom: clamp(18px, 2vw, 24px);
   border-bottom: 1px solid var(--line);
 }
 
@@ -290,9 +291,9 @@ a {
   gap: 1px;
   background: var(--line);
   border: 1px solid var(--line);
-  margin-bottom: var(--gap);
 }
 
+/* BTC, ETH, BNB across one row; USDT and BUSD split the row below */
 .quotes > .quote:nth-child(-n + 3) {
   grid-column: span 2;
 }
@@ -304,8 +305,8 @@ a {
 .quote {
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  padding: 16px 18px 14px;
+  gap: 10px;
+  padding: 18px 20px 16px;
   background: var(--panel);
   color: inherit;
   font-family: inherit;
@@ -410,6 +411,7 @@ a {
   fill: rgba(255, 255, 255, 0.07);
 }
 
+/* direction colouring: green gain, red loss */
 .up {
   color: var(--up);
 }
@@ -458,7 +460,6 @@ a {
   gap: 1px;
   background: var(--line);
   border: 1px solid var(--line);
-  margin-bottom: var(--gap);
 }
 
 .metrics:empty {
@@ -468,8 +469,8 @@ a {
 .metric {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  padding: 15px 16px;
+  gap: 8px;
+  padding: 18px 20px;
   background: var(--panel);
   min-width: 0;
 }
@@ -541,9 +542,8 @@ a {
   justify-content: space-between;
   gap: 16px 28px;
   flex-wrap: wrap;
-  padding: clamp(14px, 1.8vw, 18px) clamp(16px, 2vw, 22px);
-  margin-bottom: var(--gap);
-  border: 1px solid var(--line-2);
+  padding: clamp(16px, 2vw, 20px) clamp(18px, 2.2vw, 24px);
+  border: 1px solid var(--line);
   background: var(--panel);
 }
 
@@ -583,8 +583,7 @@ a {
 }
 
 .coffee {
-  margin-top: clamp(24px, 3vw, 36px);
-  margin-bottom: 0;
+  margin-top: clamp(4px, 1vw, 10px);
 }
 
 .coffee-name {
@@ -597,7 +596,7 @@ a {
 /* ---------- chart panel ---------- */
 
 .chart-panel {
-  min-height: 460px;
+  min-height: 470px;
 }
 
 .tabs {
@@ -637,7 +636,7 @@ a {
   justify-content: space-between;
   gap: 20px;
   flex-wrap: wrap;
-  margin-bottom: 16px;
+  margin-bottom: clamp(18px, 2vw, 24px);
 }
 
 .chart-symbol {
@@ -837,11 +836,11 @@ a {
 footer {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 22px max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))) clamp(28px, 4vw, 44px);
+  padding: clamp(20px, 2.4vw, 26px) max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))) clamp(32px, 4vw, 52px);
   border-top: 1px solid var(--line);
   display: flex;
   justify-content: space-between;
-  gap: 12px 24px;
+  gap: 10px 24px;
   flex-wrap: wrap;
   font-size: 10.5px;
   letter-spacing: 0.06em;
@@ -871,6 +870,7 @@ footer {
 }
 
 @media (max-width: 700px) {
+  /* phones: BTC, ETH, BNB stacked full width, USDT + BUSD side by side */
   .quotes > .quote:nth-child(-n + 3) {
     grid-column: span 6;
   }
