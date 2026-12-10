@@ -1005,6 +1005,45 @@ footer {
   .chart-price {
     font-size: 30px;
   }
+  .top {
+    gap: 10px;
+    padding: 10px 14px;
+  }
+  .brand {
+    gap: 8px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+  .brand canvas,
+  .logo-mark {
+    width: 16px;
+    height: 16px;
+  }
+  .top-right {
+    gap: 10px;
+  }
+  .ai-btn {
+    min-height: 30px;
+    padding: 0 9px;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+  .ist-clock {
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+  }
+  .page-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+  }
+  .meta-item {
+    gap: 4px;
+  }
+  .meta-item:last-child {
+    grid-column: span 2;
+  }
   .promo,
   .coffee {
     padding: 10px 12px;
