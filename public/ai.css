@@ -297,6 +297,18 @@
   .ai-table .hide-sm {
     display: none;
   }
+  .ai-table .asset-name {
+    display: none;
+  }
+  .ai-table th,
+  .ai-table td {
+    padding: 11px 5px;
+    font-size: 11px;
+  }
+  .ai-table th {
+    font-size: 9.5px;
+    padding-bottom: 10px;
+  }
   .reason-cell {
     min-width: 0;
   }
