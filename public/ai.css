@@ -284,6 +284,12 @@
   color: var(--dimmer);
 }
 
+@media (max-width: 900px) {
+  .ai-table .hide-sm {
+    display: none;
+  }
+}
+
 @media (max-width: 860px) {
   .ai-hero {
     grid-template-columns: minmax(0, 1fr);
@@ -294,9 +300,6 @@
 }
 
 @media (max-width: 620px) {
-  .ai-table .hide-sm {
-    display: none;
-  }
   .ai-table .asset-name {
     display: none;
   }
