@@ -915,6 +915,9 @@ footer {
   .stat-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .metric:nth-child(5) {
+    grid-column: span 2;
+  }
 }
 
 @media (max-width: 700px) {
