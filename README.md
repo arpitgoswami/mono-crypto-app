@@ -94,6 +94,19 @@ miner/xmrig.py         download/verify, config generation, process + stats
 miner/gui.py           the window
 ```
 
+## Website
+
+The dashboard lives in `public/` only. Both hosts serve that one folder, so you
+edit a file once:
+
+- Freebuff deploy: `sites.manifest.json` uses `public/` as the assets folder.
+- GitHub Pages: `.github/workflows/pages.yml` uploads `public/`.
+
+Links are relative, so the site works at a domain root and under
+`/mono-crypto-app/`. On `github.io` the scripts call the deployed API at
+`mono-terminal-crypto-tracker-q7kuvk.freebuff.site`; anywhere else they use the
+same origin. Preview locally with `node dev-server.mjs` (port 3000).
+
 ## License
 
 MPL-2.0 — see [LICENSE](LICENSE).

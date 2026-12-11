@@ -1,7 +1,10 @@
 /* Xepton — paper trading page client */
 
 const POLL_MS = 15000;
-const API_BASE = '';
+/* GitHub Pages runs on another host, so it asks the deployed API. */
+const API_BASE = location.hostname.endsWith('github.io')
+  ? 'https://mono-terminal-crypto-tracker-q7kuvk.freebuff.site'
+  : '';
 
 const el = {
   status: document.getElementById('status'),

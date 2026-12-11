@@ -9,6 +9,11 @@ const COINS = [
 ];
 
 const POLL_MS = 30000;
+
+/* GitHub Pages runs on another host, so it asks the deployed API. */
+const API_BASE = location.hostname.endsWith('github.io')
+  ? 'https://mono-terminal-crypto-tracker-q7kuvk.freebuff.site'
+  : '';
 const BLOCK_TARGET_MS = 10 * 60 * 1000;
 const EPOCH_BLOCKS = 210000;
 
@@ -157,7 +162,10 @@ async function getJson(path) {
 async function poll() {
   if (document.hidden) return;
   try {
-    const [markets, bitcoin] = await Promise.all([getJson('/api/markets'), getJson('/api/bitcoin')]);
+    const [markets, bitcoin] = await Promise.all([
+      getJson(`${API_BASE}/api/markets`),
+      getJson(`${API_BASE}/api/bitcoin`),
+    ]);
 
     if (markets && Array.isArray(markets.coins) && markets.coins.length) {
       state.markets = markets;
