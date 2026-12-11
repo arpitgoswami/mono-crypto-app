@@ -36,12 +36,20 @@ const LLAMA_PRICES =
   'https://coins.llama.fi/prices/current/' + COIN_IDS.map((id) => `coingecko:${id}`).join(',');
 
 const JSON_HEADERS = { 'content-type': 'application/json; charset=utf-8' };
+
+/** The GitHub Pages copy of this site calls these endpoints from another origin. */
+const CORS_HEADERS = {
+  'access-control-allow-origin': '*',
+  'access-control-allow-methods': 'GET, POST, OPTIONS',
+  'access-control-allow-headers': 'content-type',
+  'access-control-max-age': '86400',
+};
 const HOUR = 3600 * 1000;
 
 function json(body, status = 200, extra = {}) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...JSON_HEADERS, 'cache-control': 'no-store', ...extra },
+    headers: { ...CORS_HEADERS, ...JSON_HEADERS, 'cache-control': 'no-store', ...extra },
   });
 }
 
@@ -965,6 +973,10 @@ async function visitCount(env, id) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    if (request.method === 'OPTIONS') {
+      return new Response(null, { status: 204, headers: CORS_HEADERS });
+    }
 
     try {
       if (url.pathname === '/api/markets') {

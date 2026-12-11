@@ -178,7 +178,12 @@ function renderPortfolioChart(data) {
   const svg = el.pfSvg;
   if (!svg) return;
 
-  const series = (Array.isArray(data.history) ? data.history : [])
+  const rawHistory =
+    Array.isArray(data.history) && data.history.length
+      ? data.history
+      : (Array.isArray(data.trades) ? data.trades.slice().reverse().map((t) => [t.ts, t.equityAfter]) : []);
+
+  const series = rawHistory
     .map((p) => [Number(p[0]), Number(p[1])])
     .filter(([t, v]) => Number.isFinite(t) && Number.isFinite(v));
 
