@@ -829,7 +829,7 @@ a {
 footer {
   max-width: var(--max);
   margin: 0 auto;
-  padding: clamp(28px, 3.4vw, 44px) max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))) clamp(32px, 4vw, 52px);
+  padding: clamp(28px, 3.4vw, 44px) var(--pad) clamp(32px, 4vw, 52px);
   border-top: 1px solid var(--line);
   font-size: 11px;
   color: var(--dim);

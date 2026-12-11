@@ -1,5 +1,7 @@
 /* MONO / TERMINAL — client */
 
+import { API_BASE } from './config.js';
+
 const COINS = [
   { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin' },
   { id: 'ethereum', symbol: 'ETH', name: 'Ethereum' },
@@ -9,11 +11,6 @@ const COINS = [
 ];
 
 const POLL_MS = 30000;
-
-/* GitHub Pages runs on another host, so it asks the deployed API. */
-const API_BASE = location.hostname.endsWith('github.io')
-  ? 'https://mono-terminal-crypto-tracker-q7kuvk.freebuff.site'
-  : '';
 const BLOCK_TARGET_MS = 10 * 60 * 1000;
 const EPOCH_BLOCKS = 210000;
 

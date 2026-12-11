@@ -1,7 +1,4 @@
-/* GitHub Pages runs on another host, so it asks the deployed API. */
-const API_BASE = location.hostname.endsWith('github.io')
-  ? 'https://mono-terminal-crypto-tracker-q7kuvk.freebuff.site'
-  : '';
+import { API_BASE } from './config.js';
 
 const el = {
   ist: document.getElementById('ist-clock'),
