@@ -938,6 +938,28 @@ async function buildXepton(env) {
   };
 }
 
+/* ----------------------------- visitor count ----------------------------- */
+
+/**
+ * One row per device id in D1. POST records the device and returns the total,
+ * GET only returns the total. Without a DB binding the client falls back to a
+ * local count, so this answers 503 instead of failing the page.
+ */
+async function visitCount(env, id) {
+  if (!env || !env.DB) return null;
+  await env.DB.prepare(
+    'CREATE TABLE IF NOT EXISTS visits (id TEXT PRIMARY KEY, first_seen INTEGER NOT NULL)'
+  ).run();
+  if (id) {
+    await env.DB.prepare('INSERT OR IGNORE INTO visits (id, first_seen) VALUES (?1, ?2)')
+      .bind(String(id).slice(0, 80), Date.now())
+      .run();
+  }
+  const row = await env.DB.prepare('SELECT COUNT(*) AS total FROM visits').first();
+  if (!row) return null;
+  return Number(row.total) || 0;
+}
+
 /* -------------------------------- routes -------------------------------- */
 
 export default {
@@ -978,6 +1000,26 @@ export default {
           if (response.ok) return response;
         }
         return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain' } });
+      }
+
+      if (url.pathname === '/api/visit') {
+        let id = null;
+        if (request.method === 'POST') {
+          try {
+            const body = await request.json();
+            id = body && body.id ? String(body.id) : null;
+          } catch (_) {
+            id = null;
+          }
+        }
+        let count = null;
+        try {
+          count = await visitCount(env, id);
+        } catch (_) {
+          count = null;
+        }
+        if (count === null) return json({ error: 'counter_unavailable' }, 503);
+        return json({ count }, 200, { 'cache-control': 'no-store' });
       }
 
       if (url.pathname.startsWith('/api/')) return json({ error: 'not_found' }, 404);

@@ -160,13 +160,12 @@ function renderTrades(data) {
           <td>${fmtTime(t.ts)}</td>
           <td><span class="side-badge ${
             t.side === 'BUY' || t.side === 'COVER' ? 'buy' : 'short'
-      ",   }">${t.side}</span></td>
+          }">${t.side}</span></td>
           <td>${t.symbol}</td>
           <td class="hide-sm">${qty(t.qty)}</td>
           <td>${inr(t.priceInr)}</td>
           <td>${inr(t.valueInr)}</td>
           <td class="reason-cell hide-sm">${shortReason(t.reason)}</td>
-          <td>${shortReason(t.reason)}</td>
         </tr>`
         )
         .join('')

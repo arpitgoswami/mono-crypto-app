@@ -26,7 +26,14 @@ const server = http.createServer(async (req, res) => {
 
   if (url.pathname.startsWith('/api/')) {
     try {
-      const request = new Request(url, { method: req.method, headers: req.headers });
+      const chunks = [];
+      for await (const chunk of req) chunks.push(chunk);
+      const body = chunks.length ? Buffer.concat(chunks) : undefined;
+      const request = new Request(url, {
+        method: req.method,
+        headers: req.headers,
+        body: req.method === 'GET' || req.method === 'HEAD' ? undefined : body,
+      });
       const response = await worker.fetch(request, {});
       const headers = Object.fromEntries(response.headers);
       res.writeHead(response.status, headers);
@@ -38,7 +45,13 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  const pageMap = { '/ai': '/ai.html', '/ai/': '/ai.html', '/xepton': '/ai.html' };
+  const pageMap = {
+    '/ai': '/ai.html',
+    '/ai/': '/ai.html',
+    '/xepton': '/ai.html',
+    '/star': '/star.html',
+    '/star/': '/star.html',
+  };
   const relative = path.normalize(
     url.pathname === '/' ? '/index.html' : pageMap[url.pathname] || url.pathname
   );
