@@ -27,7 +27,7 @@ function drawBtc8() {
   ctx.fillStyle = '#f5f5f5';
   for (let y = 0; y < 8; y += 1) {
     for (let x = 0; x < 8; x += 1) {
-      if (grid[y][x]) ctx.fillRect(x * scale, y * scale, scale);
+      if (grid[y][x]) ctx.fillRect(x * scale, y * scale, scale, scale);
     }
   }
 }
