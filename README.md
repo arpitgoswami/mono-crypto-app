@@ -5,8 +5,7 @@ Bitcoin block clock, and a simulated trading bot. No account, no tracking pixels
 no build step.
 
 **Live site:**
-[mono-terminal-crypto-tracker-q7kuvk.freebuff.site](https://mono-terminal-crypto-tracker-q7kuvk.freebuff.site)
-· mirror on [GitHub Pages](https://arpitgoswami.github.io/mono-crypto-app/)
+[GitHub Pages](https://arpitgoswami.github.io/mono-crypto-app/)
 
 ## Pages
 
