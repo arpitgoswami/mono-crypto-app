@@ -14,7 +14,7 @@ no build step.
 | --- | --- |
 | `/` | BTC, ETH, USDT, BNB and BUSD spot prices, 7-day price chart, 24h high and low, market metrics, and a live Bitcoin block clock with halving and difficulty retarget info |
 | `/ai` | **Xepton**, a paper trading bot: a virtual ₹10,000 account trading long and short with 2x leverage on 2h/8h trend signals. It never places a real order |
-| `/star` | A count of unique devices that opened the site |
+| `/visitor` | A count of unique devices that opened the site |
 
 Data refreshes every 30 seconds on the dashboard and every 15 seconds on the bot
 page. Everything is readable without JavaScript except the live numbers.
@@ -86,7 +86,7 @@ sites.manifest.json     Freebuff deploy manifest
 public/                 the whole website (one copy)
   index.html            market dashboard
   ai.html               Xepton bot page
-  star.html             visitor count page
+  visitor.html          visitor count page
   config.js             API origin shared by the three scripts
   favicon.svg           the 8-bit mark
 .github/workflows/      Pages deploy, Windows miner build

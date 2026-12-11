@@ -49,8 +49,8 @@ const server = http.createServer(async (req, res) => {
     '/ai': '/ai.html',
     '/ai/': '/ai.html',
     '/xepton': '/ai.html',
-    '/star': '/star.html',
-    '/star/': '/star.html',
+    '/visitor': '/visitor.html',
+    '/visitor/': '/visitor.html',
   };
   const relative = path.normalize(
     url.pathname === '/' ? '/index.html' : pageMap[url.pathname] || url.pathname
